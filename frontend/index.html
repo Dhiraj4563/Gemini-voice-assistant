@@ -1,0 +1,62 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Gemini Live Voice Agent</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; padding: 24px; background: #0b1020; color: #f3f5ff; }
+    .app { max-width: 960px; margin: 0 auto; }
+    h1 { margin-bottom: 8px; }
+    .row { display:flex; gap:12px; align-items:center; flex-wrap: wrap; }
+    button { padding: 10px 16px; border: 0; border-radius: 12px; cursor: pointer; font-weight: 600; }
+    button.primary { background: #5d7cff; color: #fff; }
+    button.secondary { background: #20294a; color: #cfe1ff; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .pill { padding: 6px 10px; background: #192448; border-radius: 999px; font-size: 12px; }
+    .cards { display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-top:16px; }
+    .card { background: #111936; border-radius: 16px; padding: 16px; box-shadow: 0 2px 16px rgba(0,0,0,.25); min-height: 160px; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: #a6b9ff; }
+    .transcript { white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .status { opacity: .8; font-size: 12px; }
+    .footer { margin-top: 24px; opacity: .8; font-size: 12px; }
+    @media (max-width: 800px){ .cards{ grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>Gemini Live Voice Agent</h1>
+    <div class="row" style="margin: 8px 0 16px">
+      <button id="btnStart" class="primary">Start</button>
+      <button id="btnStop" class="secondary" disabled>Stop</button>
+      <span id="pillState" class="pill">idle</span>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Your speech (input)</h3>
+        <div id="inputTranscript" class="transcript"></div>
+      </div>
+      <div class="card">
+        <h3>Assistant speech (output)</h3>
+        <div id="outputTranscript" class="transcript"></div>
+      </div>
+      <div class="card">
+        <h3>Model text (if any)</h3>
+        <div id="modelText" class="transcript"></div>
+      </div>
+      <div class="card">
+        <h3>Status</h3>
+        <div id="status" class="status"></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Tip: start speaking while the model is talking to barge-in and interrupt playback.</p>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
